@@ -5,7 +5,7 @@ import os
 from dotenv import load_dotenv
 
 
-# Função para processar e organizar todos os dados
+# ------------------------------- Processar os dados --------------------------------
 def processData(FullData):
     # Arrumando Id lote misturado com o ultimo termo
     for i in range(len(FullData)):
@@ -31,8 +31,7 @@ def processData(FullData):
     for i in range(4,len(FullData),2):
         Status.append(FullData[i])
 
-
-# Função em segundo plano para esperar dados
+# -------------------------------- Esperar os dados para processar -------------------------
 def waitdata():
     FullData = ''
     while True:
@@ -44,45 +43,47 @@ def waitdata():
     FullData = FullData.split('\t')
     processData(FullData)
 
+
+
+# --------------------------------- Preencher formulário -----------------------------------
 def preencherforms():
-    # Preencher form pela primeira vez (selecionar para )
-    pyautogui.press(['tab', 'tab','space','tab'])
-
-    pyautogui.write(f"0{id_lote[0]}", interval=0.1)
-    pyautogui.press("tab")
-    pyautogui.press("backspace")
-    pyautogui.write(f"{Qtd_produzido[0]}", interval=0.1)
-
-    if Status[0] == "sucesso":
-        pyautogui.press(['tab', 'space','tab','tab','enter'])
-
-    elif Status[0] == "processo":
-        pyautogui.press(['tab', 'tab','space','tab','enter'])
-
-    # Tempo para esperar a pagina seguinte carregar
-    time.sleep(2)
-
-
     # Continuar preenchendo
-    for i in range(1,len(Qtd_produzido)):
-        pyautogui.press(['tab', 'tab'])
+    for i in range(len(Qtd_produzido)):
+        if i == 0:
+            # Preencher form pela primeira vez (selecionar para )
+            pyautogui.press(['tab', 'tab','space','tab'])
 
-        pyautogui.write(f"0{id_lote[i]}", interval=0.1)
-        pyautogui.press("tab")
-        pyautogui.write(f"{Qtd_produzido[i]}", interval=0.1)
+            pyautogui.write(f"0{id_lote[0]}", interval=0.1)
+            pyautogui.press("tab")
+            pyautogui.press("backspace")
+            pyautogui.write(f"{Qtd_produzido[0]}", interval=0.1)
+
+            if Status[0] == "sucesso":
+                pyautogui.press(['tab', 'space','tab','tab','enter'])
+
+            elif Status[0] == "processo":
+                pyautogui.press(['tab', 'tab','space','tab','enter'])
+
+            # Tempo para esperar a pagina seguinte carregar
+            time.sleep(2)
+        else: 
+            pyautogui.press(['tab', 'tab'])
+            pyautogui.write(f"0{id_lote[i]}", interval=0.1)
+            pyautogui.press("tab")
+            pyautogui.write(f"{Qtd_produzido[i]}", interval=0.1)
+
+            # Condição para decidir qual opção clicar
+            if Status[i] == "sucesso":
+                pyautogui.press(['tab', 'space','tab','tab','tab','enter'])
+
+            elif Status[i] == "processo":
+                pyautogui.press(['tab','tab','space','tab', 'tab','enter'])
+
+            # Tempo para esperar a pagina seguinte carregar
+            time.sleep(2)    
 
 
-        if Status[i] == "sucesso":
-            pyautogui.press(['tab', 'space','tab','tab','tab','enter'])
-
-        elif Status[i] == "processo":
-            pyautogui.press(['tab','tab','space','tab', 'tab','enter'])
-
-        # Tempo para esperar a pagina seguinte carregar
-        time.sleep(2)    
-
-
-
+    # ---------------- termina de preencher -----------------
     # Preencher partes especiais
     # Tipo de arquivo
     pyautogui.press(['tab', 'tab'])
@@ -101,6 +102,16 @@ def preencherforms():
     # pyautogui.press('enter')
 
 
+
+
+
+
+# -------------------------------------------------------------------------------------------
+#
+#                                            INICIO
+#
+# -------------------------------------------------------------------------------------------
+
 # Creating lists to datas
 id_lote = []
 Qtd_produzido = []
@@ -118,6 +129,8 @@ threading.Thread(target=waitdata).start()
 # System will start
 pyautogui.alert('System will start') 
 
+
+# ------------------------------- COLETA DE DADOS ---------------------------------
 # Open excel
 pyautogui.press("win")
 pyautogui.write('Base_dados', interval=0.1)
@@ -131,7 +144,7 @@ pyautogui.moveTo(63, 222)
 pyautogui.drag(300, 400, 0.2, button='left')
 pyautogui.hotkey('ctrl', 'c')
 
-
+# ------------------------------- TRATAMENTO DOS DADOS ---------------------------------
 # Paste data by excel on terminal
 pyautogui.hotkey('alt', 'tab')
 time.sleep(1)
@@ -143,6 +156,8 @@ pyautogui.press("Enter")
 time.sleep(1)
 
 
+
+# ------------------------------- LIGAR FORMS ---------------------------------
 # Open chrome
 pyautogui.press("win")
 pyautogui.write('Chrome', interval=0.1)
@@ -160,4 +175,7 @@ pyautogui.write(senha, interval=0.01)
 pyautogui.press("Enter")
 time.sleep(15)
 
+
+# ------------------------------- PREENCHIMENTO DO FORMULÁRIO COM OS DADOS ---------------------------------
 preencherforms()
+

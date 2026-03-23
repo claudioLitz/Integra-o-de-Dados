@@ -134,9 +134,7 @@ pyautogui.alert('System will start')
 
 # ------------------------------- COLETA DE DADOS ---------------------------------
 # Open excel
-pyautogui.press("win")
-pyautogui.write('Base_dados', interval=0.1)
-pyautogui.press("Enter")
+os.startfile(r"C:\Users\claudio_litz\Downloads\Base_dados.xlsx")
 
 # Wait excel open
 time.sleep(2)

@@ -125,6 +125,8 @@ senha = os.getenv("senha_usuario")
 # Inicia a função waitdata em segundo plano
 threading.Thread(target=waitdata).start()
 
+# Fail safe actived
+pyautogui.FAILSAFE = True
 
 # System will start
 pyautogui.alert('System will start') 
